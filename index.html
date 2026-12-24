@@ -1,0 +1,448 @@
+# neuro-mind
+neuro mind game by saleet ansari
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>NEURO MIND | By Saleet Ansari</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#080d1b;color:#f5f7ff;
+  font-family:Arial,sans-serif;min-height:100vh;
+}
+button{cursor:pointer;font:inherit}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:17px 5%;border-bottom:1px solid #202b43;
+  position:sticky;top:0;background:#080d1bf2;z-index:5;
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px;color:#67d5ff}
+.logo span{color:#a78bfa}
+.lang{
+  background:#18243b;color:white;border:1px solid #344461;
+  padding:9px 13px;border-radius:10px;
+}
+main{max-width:1050px;margin:auto;padding:28px 17px 60px}
+.hero{
+  text-align:center;padding:35px 15px 25px;
+  background:linear-gradient(135deg,#111e3a,#171331);
+  border:1px solid #293b60;border-radius:22px;
+}
+.brain{font-size:54px;margin-bottom:12px}
+h1{font-size:clamp(30px,7vw,48px);letter-spacing:3px}
+.hero h1 span{color:#65d6ff}
+.tagline{color:#aab8d2;margin-top:10px;letter-spacing:2px;font-size:12px}
+.by{color:#8798b5;font-size:12px;margin-top:15px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:20px 0;
+}
+.stat,.panel,.game-card{
+  background:#111b30;border:1px solid #263653;border-radius:16px;
+  padding:17px;
+}
+.stat{text-align:center}
+.stat strong{display:block;font-size:23px;color:#72d8ff;margin-bottom:5px}
+.stat small{color:#9aabc7}
+.progress-bg{height:9px;background:#26344d;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#38c9f5,#a78bfa);transition:.3s}
+.section-title{font-size:20px;margin:28px 0 14px}
+.games{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;
+}
+.game-card{transition:.2s}
+.game-card:hover{border-color:#62d4ff;transform:translateY(-3px)}
+.game-icon{font-size:32px;margin-bottom:12px}
+.game-card h3{margin-bottom:7px}
+.game-card p{font-size:13px;color:#9aabc7;line-height:1.5;min-height:40px}
+.primary,.secondary{
+  border:0;border-radius:11px;padding:12px 17px;margin-top:14px;
+  font-weight:bold;
+}
+.primary{background:linear-gradient(90deg,#36c9f4,#8d83ff);color:#071020}
+.secondary{background:#263650;color:white;border:1px solid #3b4c6b}
+.game-area{display:none;margin-top:20px}
+.game-area.active{display:block}
+.game-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.game-box{text-align:center;padding:25px 10px}
+.game-box h2{font-size:25px;margin-bottom:10px}
+.description{color:#aab8d2;font-size:14px;margin-bottom:20px;line-height:1.5}
+.timer{font-size:20px;color:#67d5ff;margin:12px}
+.question{font-size:clamp(23px,6vw,34px);font-weight:bold;margin:20px 0}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:500px;margin:15px auto}
+.answer{
+  padding:16px 8px;border-radius:12px;border:1px solid #344866;
+  background:#182640;color:white;font-size:19px;
+}
+.answer:active{background:#344d75}
+.memory-grid{display:grid;grid-template-columns:repeat(3,75px);gap:10px;justify-content:center;margin:20px auto}
+.memory-tile{height:70px;border:1px solid #466080;border-radius:13px;background:#182640}
+.memory-tile.lit{background:#62d7ff;box-shadow:0 0 22px #62d7ff}
+.memory-tile:disabled{opacity:1}
+.focus-target{font-size:55px;margin:20px}
+.result{font-size:19px;font-weight:bold;min-height:28px;margin:15px}
+.hidden{display:none!important}
+footer{text-align:center;color:#687b9b;font-size:12px;padding:25px}
+@media(max-width:480px){
+  .stats{gap:7px}.stat{padding:12px 5px}
+  .stat strong{font-size:19px}
+  .memory-grid{grid-template-columns:repeat(3,65px)}
+  .memory-tile{height:62px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">NEURO <span>MIND</span></div>
+  <button class="lang" id="langBtn" onclick="toggleLang()">हिन्दी</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="brain">🧠</div>
+  <h1>NEURO <span>MIND</span></h1>
+  <p class="tagline" id="tagline">THINK DEEPER. PLAY SMARTER.</p>
+  <p class="by">CREATED BY SALEET ANSARI</p>
+</section>
+
+<section class="stats">
+  <div class="stat"><strong id="xp">0</strong><small id="xpLabel">TOTAL XP</small></div>
+  <div class="stat"><strong id="level">1</strong><small id="levelLabel">LEVEL</small></div>
+  <div class="stat"><strong id="played">0</strong><small id="playedLabel">GAMES PLAYED</small></div>
+</section>
+
+<section class="panel">
+  <div style="display:flex;justify-content:space-between;gap:10px">
+    <strong id="progressLabel">Level Progress</strong>
+    <small id="progressText">0 / 100 XP</small>
+  </div>
+  <div class="progress-bg"><div class="progress" id="progress"></div></div>
+</section>
+
+<section id="menu">
+  <h2 class="section-title" id="chooseTitle">Choose Your Challenge</h2>
+  <div class="games">
+    <article class="game-card">
+      <div class="game-icon">🧩</div>
+      <h3 id="nameMemory">Memory Matrix</h3>
+      <p id="descMemory">Remember the glowing pattern and repeat it.</p>
+      <button class="primary" onclick="startGame('memory')" id="playMemory">PLAY NOW</button>
+    </article>
+    <article class="game-card">
+      <div class="game-icon">🔢</div>
+      <h3 id="nameNumber">Number Sequence</h3>
+      <p id="descNumber">Find the missing number in the pattern.</p>
+      <button class="primary" onclick="startGame('number')" id="playNumber">PLAY NOW</button>
+    </article>
+    <article class="game-card">
+      <div class="game-icon">💡</div>
+      <h3 id="nameLogic">Logic Challenge</h3>
+      <p id="descLogic">Use reasoning to solve the challenge.</p>
+      <button class="primary" onclick="startGame('logic')" id="playLogic">PLAY NOW</button>
+    </article>
+    <article class="game-card">
+      <div class="game-icon">🎯</div>
+      <h3 id="nameFocus">Focus Finder</h3>
+      <p id="descFocus">Find the target symbol among distractions.</p>
+      <button class="primary" onclick="startGame('focus')" id="playFocus">PLAY NOW</button>
+    </article>
+  </div>
+</section>
+
+<section class="game-area panel" id="gameArea">
+  <div class="game-top">
+    <button class="secondary" onclick="goHome()" id="backBtn">← Home</button>
+    <strong id="gameLevel">LEVEL 1</strong>
+    <strong id="gameXP">0 XP</strong>
+  </div>
+  <div class="game-box">
+    <h2 id="gameTitle">Challenge</h2>
+    <p class="description" id="gameDesc"></p>
+    <div class="timer" id="timer"></div>
+    <div id="gameContent"></div>
+    <div class="result" id="result"></div>
+    <button class="primary hidden" id="nextBtn" onclick="nextRound()">NEXT CHALLENGE</button>
+    <button class="secondary hidden" id="againBtn" onclick="startGame(currentGame)">PLAY AGAIN</button>
+    <button class="secondary hidden" id="changeBtn" onclick="goHome()">CHANGE GAME</button>
+  </div>
+</section>
+</main>
+
+<footer>NEURO MIND © 2026 | BY SALEET ANSARI</footer>
+
+<script>
+const translations={
+en:{
+tag:"THINK DEEPER. PLAY SMARTER.",xp:"TOTAL XP",level:"LEVEL",
+played:"GAMES PLAYED",progress:"Level Progress",choose:"Choose Your Challenge",
+memory:"Memory Matrix",memoryDesc:"Remember the glowing pattern and repeat it.",
+number:"Number Sequence",numberDesc:"Find the missing number in the pattern.",
+logic:"Logic Challenge",logicDesc:"Use reasoning to solve the challenge.",
+focus:"Focus Finder",focusDesc:"Find the target symbol among distractions.",
+play:"PLAY NOW",back:"← Home",next:"NEXT CHALLENGE",again:"PLAY AGAIN",
+change:"CHANGE GAME",ready:"Get ready!",remember:"Remember the glowing tiles!",
+repeat:"Repeat the pattern!",correct:"Correct! Well done!",wrong:"Not quite! Try again.",
+question:"Choose the correct answer.",find:"Find this symbol:",finished:"Challenge complete!",
+time:"Time",score:"Your score",levelUp:"LEVEL UP!",noTime:"Time is up!",
+}
+,
+hi:{
+tag:"गहराई से सोचो। समझदारी से खेलो।",xp:"कुल XP",level:"लेवल",
+played:"खेले गए गेम",progress:"लेवल की प्रगति",choose:"अपना चैलेंज चुनो",
+memory:"मेमोरी मैट्रिक्स",memoryDesc:"चमकते हुए पैटर्न को याद करके दोहराओ।",
+number:"नंबर सीक्वेंस",numberDesc:"पैटर्न में सही अगला नंबर खोजो।",
+logic:"लॉजिक चैलेंज",logicDesc:"सोच-समझकर सवाल हल करो।",
+focus:"फोकस फाइंडर",focusDesc:"अलग-अलग चिन्हों में सही चिन्ह खोजो।",
+play:"खेलें",back:"← होम",next:"अगला चैलेंज",again:"फिर खेलें",
+change:"गेम बदलें",ready:"तैयार हो जाओ!",remember:"चमकती टाइलें याद रखो!",
+repeat:"अब पैटर्न दोहराओ!",correct:"सही जवाब! बहुत अच्छा!",wrong:"सही नहीं। फिर कोशिश करो।",
+question:"सही जवाब चुनो।",find:"यह चिन्ह खोजो:",finished:"चैलेंज पूरा हुआ!",
+time:"समय",score:"तुम्हारा स्कोर",levelUp:"नया लेवल!",noTime:"समय समाप्त!",
+}
+};
+
+let lang="en";
+let data=JSON.parse(localStorage.getItem("neuromind_data")||'{"xp":0,"played":0}');
+let currentGame="",round=0,correctAnswer=null,timerID=null,timeLeft=0;
+let memorySequence=[],memoryInput=[],focusTarget="";
+let audioContext=null;
+
+function t(key){return translations[lang][key]||key}
+function save(){
+ localStorage.setItem("neuromind_data",JSON.stringify(data));
+ updateStats();
+}
+function currentLevel(){return Math.floor(data.xp/100)+1}
+function updateStats(){
+ let lv=currentLevel(),inside=data.xp%100;
+ document.getElementById("xp").textContent=data.xp;
+ document.getElementById("level").textContent=lv;
+ document.getElementById("played").textContent=data.played;
+ document.getElementById("progress").style.width=inside+"%";
+ document.getElementById("progressText").textContent=inside+" / 100 XP";
+ document.getElementById("xpLabel").textContent=t("xp");
+ document.getElementById("levelLabel").textContent=t("level");
+ document.getElementById("playedLabel").textContent=t("played");
+ document.getElementById("progressLabel").textContent=t("progress");
+}
+function toggleLang(){
+ lang=lang==="en"?"hi":"en";
+ localStorage.setItem("neuromind_lang",lang);
+ renderLanguage();
+}
+function renderLanguage(){
+ const keys={
+ tagline:"tag",xpLabel:"xp",levelLabel:"level",playedLabel:"played",
+ progressLabel:"progress",chooseTitle:"choose",
+ nameMemory:"memory",descMemory:"memoryDesc",
+ nameNumber:"number",descNumber:"numberDesc",
+ nameLogic:"logic",descLogic:"logicDesc",
+ nameFocus:"focus",descFocus:"focusDesc",
+ playMemory:"play",playNumber:"play",playLogic:"play",playFocus:"play",
+ backBtn:"back",nextBtn:"next",againBtn:"again",changeBtn:"change"
+ };
+ for(let id in keys)document.getElementById(id).textContent=t(keys[id]);
+ document.getElementById("langBtn").textContent=lang==="en"?"हिन्दी":"English";
+ updateStats();
+}
+function beep(freq=550,duration=.12){
+ try{
+  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+  let osc=audioContext.createOscillator(),gain=audioContext.createGain();
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.frequency.value=freq;gain.gain.value=.07;
+  osc.start();gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  osc.stop(audioContext.currentTime+duration);
+ }catch(e){}
+}
+function clearTimer(){if(timerID)clearInterval(timerID);timerID=null}
+function startTimer(seconds){
+ clearTimer();timeLeft=seconds;showTimer();
+ timerID=setInterval(()=>{
+  timeLeft--;showTimer();
+  if(timeLeft<=0){clearTimer();finish(false,true)}
+ },1000);
+}
+function showTimer(){document.getElementById("timer").textContent=t("time")+": "+timeLeft+"s"}
+function startGame(type){
+ clearTimer();currentGame=type;round=0;
+ document.getElementById("menu").style.display="none";
+ document.getElementById("gameArea").classList.add("active");
+ document.getElementById("result").textContent="";
+ document.getElementById("nextBtn").classList.add("hidden");
+ document.getElementById("againBtn").classList.add("hidden");
+ document.getElementById("changeBtn").classList.add("hidden");
+ document.getElementById("gameLevel").textContent="LEVEL "+currentLevel();
+ document.getElementById("gameXP").textContent=data.xp+" XP";
+ document.getElementById("gameTitle").textContent=t(type);
+ document.getElementById("gameDesc").textContent="";
+ document.getElementById("gameContent").innerHTML="";
+ if(type==="memory")memoryGame();
+ if(type==="number")questionGame("number");
+ if(type==="logic")questionGame("logic");
+ if(type==="focus")focusGame();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function goHome(){
+ clearTimer();
+ document.getElementById("gameArea").classList.remove("active");
+ document.getElementById("menu").style.display="block";
+ document.getElementById("gameContent").innerHTML="";
+ document.getElementById("timer").textContent="";
+ updateStats();
+}
+function showResult(message,good){
+ let r=document.getElementById("result");
+ r.textContent=message;
+ r.style.color=good?"#68e4ad":"#ff8999";
+}
+function finish(good,timeout=false){
+ clearTimer();
+ let content=document.getElementById("gameContent");
+ content.querySelectorAll("button").forEach(b=>b.disabled=true);
+ if(good){
+  let gained=10+Math.min(currentLevel()*2,30);
+  let oldLevel=currentLevel();
+  data.xp+=gained;data.played++;
+  save();beep(820,.2);
+  showResult(t("correct")+" +"+gained+" XP",true);
+  if(currentLevel()>oldLevel)showResult(t("levelUp")+" +"+gained+" XP",true);
+ }else{
+  data.played++;
+  save();beep(180,.25);
+  showResult(timeout?t("noTime"):t("wrong"),false);
+ }
+ document.getElementById("gameXP").textContent=data.xp+" XP";
+ document.getElementById("nextBtn").classList.remove("hidden");
+ document.getElementById("againBtn").classList.remove("hidden");
+ document.getElementById("changeBtn").classList.remove("hidden");
+ document.getElementById("nextBtn").textContent=t("next");
+ document.getElementById("againBtn").textContent=t("again");
+ document.getElementById("changeBtn").textContent=t("change");
+}
+function nextRound(){startGame(currentGame)}
+function makeButton(text,callback){
+ let b=document.createElement("button");b.className="answer";b.textContent=text;
+ b.onclick=callback;return b;
+}
+
+/* MEMORY MATRIX */
+function memoryGame(){
+ document.getElementById("gameDesc").textContent=t("remember");
+ let level=currentLevel(),length=Math.min(3+Math.floor(level/2),8);
+ memorySequence=[];memoryInput=[];
+ for(let i=0;i<length;i++)memorySequence.push(Math.floor(Math.random()*9));
+ let grid=document.createElement("div");grid.className="memory-grid";
+ for(let i=0;i<9;i++){
+  let b=document.createElement("button");b.className="memory-tile";
+  b.setAttribute("aria-label","Tile "+(i+1));
+  b.onclick=()=>memoryPick(i,b);grid.appendChild(b);
+ }
+ document.getElementById("gameContent").appendChild(grid);
+ let msg=document.createElement("p");msg.id="memoryMsg";msg.className="description";
+ msg.textContent=t("ready");document.getElementById("gameContent").appendChild(msg);
+ let tiles=[...grid.children];
+ setTimeout(()=>{
+  msg.textContent=t("remember");let i=0;
+  let show=setInterval(()=>{
+   tiles.forEach(x=>x.classList.remove("lit"));
+   if(i>0)tiles[memorySequence[i-1]].classList.remove("lit");
+   if(i>=memorySequence.length){
+    clearInterval(show);tiles.forEach(x=>x.classList.remove("lit"));
+    msg.textContent=t("repeat");startTimer(25+length*3);return;
+   }
+   tiles[memorySequence[i]].classList.add("lit");beep(400+i*60,.1);i++;
+  },650);
+ },600);
+}
+function memoryPick(i,b){
+ if(timeLeft<=0)return;
+ let expected=memorySequence[memoryInput.length];
+ if(i!==expected){finish(false);return}
+ memoryInput.push(i);b.classList.add("lit");beep(650,.08);
+ if(memoryInput.length===memorySequence.length)finish(true);
+}
+
+/* NUMBER AND LOGIC QUESTIONS */
+const numberPatterns=[
+ {q:[2,4,6,8],a:10,opts:[9,10,12,14]},
+ {q:[3,6,12,24],a:48,opts:[36,42,48,52]},
+ {q:[1,4,9,16],a:25,opts:[20,24,25,36]},
+ {q:[5,10,15,20],a:25,opts:[22,24,25,30]},
+ {q:[2,5,10,17],a:26,opts:[24,25,26,28]},
+ {q:[1,2,4,8],a:16,opts:[12,14,16,18]},
+ {q:[10,20,30,40],a:50,opts:[45,48,50,60]},
+ {q:[1,3,6,10],a:15,opts:[12,14,15,18]}
+];
+const logicQuestions=[
+ {q:"If 2 + 3 = 10, 3 + 4 = 21, 4 + 5 = 36, then 5 + 6 = ?",a:55,o:[45,50,55,60]},
+ {q:"Which number is different?",a:"16",o:["9","16","25","36"]},
+ {q:"A, C, E, G, ?",a:"I",o:["H","I","J","K"]},
+ {q:"If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops Lazzies?",a:"Yes",o:["Yes","No","Maybe","Unknown"]},
+ {q:"Which is the odd one out?",a:"Triangle",o:["Square","Circle","Triangle","Rectangle"]},
+ {q:"What comes next: 1, 1, 2, 3, 5, ?",a:"8",o:["6","7","8","9"]}
+];
+function questionGame(type){
+ let level=currentLevel();
+ let item;
+ if(type==="number"){
+  item=numberPatterns[Math.floor(Math.random()*numberPatterns.length)];
+  correctAnswer=item.a;
+  document.getElementById("gameDesc").textContent=lang==="en"?"Find the missing number.":"अगला सही नंबर खोजो।";
+  document.getElementById("gameContent").innerHTML=
+   '<div class="question">'+item.q.join(" → ")+' → ?</div>';
+  makeOptions(item.opts);
+ }else{
+  item=logicQuestions[Math.floor(Math.random()*logicQuestions.length)];
+  correctAnswer=item.a;
+  document.getElementById("gameDesc").textContent=t("question");
+  document.getElementById("gameContent").innerHTML='<div class="question">'+item.q+'</div>';
+  makeOptions(item.o);
+ }
+ startTimer(Math.max(15,35-level));
+}
+function makeOptions(options){
+ let box=document.createElement("div");box.className="answers";
+ options.forEach(option=>{
+  box.appendChild(makeButton(option,()=>{
+   if(String(option)===String(correctAnswer))finish(true);
+   else finish(false);
+  }));
+ });
+ document.getElementById("gameContent").appendChild(box);
+}
+
+/* FOCUS FINDER */
+function focusGame(){
+ let symbols=["◆","●","▲","■","★","✦"];
+ focusTarget=symbols[Math.floor(Math.random()*symbols.length)];
+ document.getElementById("gameDesc").textContent=t("find");
+ document.getElementById("gameContent").innerHTML=
+  '<div class="focus-target">'+focusTarget+'</div><p class="description">'+
+  (lang==="en"?"Select the matching symbol below.":"नीचे वही चिन्ह चुनो।")+'</p>';
+ let opts=[focusTarget];
+ while(opts.length<8){
+  let s=symbols[Math.floor(Math.random()*symbols.length)];
+  if(!opts.includes(s))opts.push(s);
+ }
+ for(let i=opts.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];
+ }
+ let box=document.createElement("div");box.className="answers";
+ opts.forEach(s=>box.appendChild(makeButton(s,()=>finish(s===focusTarget))));
+ document.getElementById("gameContent").appendChild(box);
+ startTimer(15);
+}
+
+lang=localStorage.getItem("neuromind_lang")||"en";
+renderLanguage();updateStats();
+</script>
+</body>
+</html>
