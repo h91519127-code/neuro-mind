@@ -91,6 +91,65 @@ footer{text-align:center;color:#687b9b;font-size:12px;padding:25px}
   .memory-grid{grid-template-columns:repeat(3,65px)}
   .memory-tile{height:62px}
 }
+  
+/* NEURO MIND MOBILE GAME SCREEN FIX */
+
+body.playing {
+  overflow-x: hidden;
+}
+
+body.playing header,
+body.playing footer,
+body.playing #home,
+body.playing .stats,
+body.playing main > .panel:not(#gameArea) {
+  display: none !important;
+}
+
+body.playing main {
+  padding: 8px 12px 12px;
+  min-height: 100dvh;
+}
+
+#gameArea.active {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  min-height: calc(100dvh - 20px);
+}
+
+.game-box {
+  padding: 16px 8px;
+}
+
+.memory-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 270px);
+  gap: 9px;
+}
+
+.memory-tile {
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .game-box h2 {
+    font-size: 23px;
+  }
+
+  .memory-grid {
+    width: min(100%, 240px);
+    gap: 8px;
+  }
+
+  .memory-tile {
+    aspect-ratio: 1;
+  }
+  }
+        
 </style>
 </head>
 
@@ -269,7 +328,9 @@ function startTimer(seconds){
 }
 function showTimer(){document.getElementById("timer").textContent=t("time")+": "+timeLeft+"s"}
 function startGame(type){
- clearTimer();currentGame=type;round=0;
+ clearTimer();
+  document.body.classList.add("playing");
+  currentGame=type;round=0;
  document.getElementById("menu").style.display="none";
  document.getElementById("gameArea").classList.add("active");
  document.getElementById("result").textContent="";
@@ -289,6 +350,7 @@ function startGame(type){
 }
 function goHome(){
  clearTimer();
+  document.body.classList.remove("playing");
  document.getElementById("gameArea").classList.remove("active");
  document.getElementById("menu").style.display="block";
  document.getElementById("gameContent").innerHTML="";
